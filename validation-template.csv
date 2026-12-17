@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,24 service cards display correctly,,,Screenshot of tests.html and index.html
+T02,Missing or empty input,Error message shown; no cards rendered,,,Screenshot of tests.html
+T03,Constraint violation,Negative duration rejected with validation error,,,Screenshot of tests.html

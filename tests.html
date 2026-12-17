@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Validation tests</title><link rel="stylesheet" href="style.css"></head><body><main class="wrap"><h1>Validation tests</h1><p>Open this page in a browser. Copy the observed results into validation-template.csv and save a screenshot as evidence.</p><ol id="results" aria-live="polite"></ol><p><a href="index.html">Back to service page</a></p></main><div hidden><input id="search"><select id="slot"><option value=""></option></select><select id="sort"><option value="id"></option></select><div id="cards"></div><p id="count"></p><p id="message"></p><dialog id="booking"><form id="booking-form"><input id="customer" required><p id="selected-service"></p><button id="cancel" type="button"></button></form></dialog></div><script src="data.js"></script><script src="script.js"></script><script>
+const tests=[
+ ["T01 Normal input",validateServices(SERVICES).ok && document.querySelectorAll(".card").length===24,"24 cards displayed"],
+ ["T02 Empty input",!validateServices([]).ok && validateServices([]).error.includes("No services"),"Empty input rejected with message"],
+ ["T03 Constraint violation",!validateServices([{...SERVICES[0],duration_min:-3}]).ok,"Negative duration rejected"]
+];for(const [id,pass,observation] of tests){const li=document.createElement("li");li.textContent=`${id}: ${pass?'PASS':'FAIL'} - ${observation}`;document.getElementById("results").append(li)}
+</script></body></html>
